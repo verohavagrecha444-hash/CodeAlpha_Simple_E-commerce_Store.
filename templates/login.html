@@ -1,0 +1,29 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login - Simple Store</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+    <div class="container" style="max-width: 400px;">
+        <h1>Login</h1>
+        
+        {% if error %}
+            <p style="color: red; font-weight: bold;">{{ error }}</p>
+        {% endif %}
+        
+        <form method="POST" action="/login/">
+            {% csrf_token %}
+            <input type="email" name="email" placeholder="Email" required style="width: 100%; padding: 10px; margin-bottom: 10px; border: 1px solid #ccc; border-radius: 4px;">
+            <input type="password" name="password" placeholder="Password" required style="width: 100%; padding: 10px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 4px;">
+            
+            <button type="submit" style="width: 100%; background-color: #007bff; padding: 10px;">Login</button>
+        </form>
+        
+        <p style="margin-top: 15px;">Don't have an account? <a href="/register/">Register here</a></p>
+        <br>
+        <button onclick="window.location.href='/store'" style="background-color: #6c757d; width: 100%; padding: 10px;">Return to Store</button>
+    </div>
+</body>
+</html>

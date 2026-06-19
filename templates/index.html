@@ -1,0 +1,26 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Welcome - Simple Store</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+    <div class="container">
+        <h1>Welcome to the Store</h1>
+        
+        {% if user.is_authenticated %}
+            <p>Hello, <strong>{{ user.username }}</strong>! You are securely logged in.</p>
+            <br>
+            <button onclick="window.location.href='/store'" style="background-color: #28a745; margin-bottom: 10px;">Enter Store</button>
+            <button onclick="window.location.href='/logout'" style="background-color: #dc3545;">Logout</button>
+        {% else %}
+            <p>Please log in or create an account to start shopping.</p>
+            <br>
+            <button onclick="window.location.href='/login'" style="margin-bottom: 15px; background-color: #007bff;">Login</button>
+            <button onclick="window.location.href='/register'" style="margin-bottom: 15px;">Register</button>
+            <button onclick="window.location.href='/store'" style="background-color: #6c757d;">Browse as Guest</button>
+        {% endif %}
+    </div>
+</body>
+</html>

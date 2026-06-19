@@ -1,0 +1,28 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ product.name }} - Simple Store</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+    <div class="container" style="max-width: 600px; text-align: left;">
+        <button onclick="window.location.href='/store'" style="background-color: #6c757d; width: auto; margin-bottom: 20px;">&larr; Back to Store</button>
+        
+        <div style="text-align: center;">
+            <img src="{{ product.image_url }}" alt="{{ product.name }}" style="max-width: 100%; border-radius: 8px; margin-bottom: 20px;">
+        </div>
+        
+        <h2 style="margin-bottom: 5px;">{{ product.name }}</h2>
+        <h3 style="color: #28a745; margin-top: 0;">${{ product.price|floatformat:2 }}</h3>
+        
+        <hr style="border: 0; border-top: 1px solid #eee; margin: 20px 0;">
+        
+        <p><strong>Stock Available:</strong> {{ product.stock_quantity }} units</p>
+        <p style="font-size: 1.1em; line-height: 1.6; color: #555;">{{ product.description }}</p>
+        
+        <br>
+        <button onclick="window.location.href='/add_to_cart/{{ product.id }}'" style="background-color: #28a745; font-size: 18px; padding: 15px;">Add to Cart</button>
+    </div>
+</body>
+</html>
